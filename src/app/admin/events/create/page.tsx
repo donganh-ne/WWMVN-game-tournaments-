@@ -112,7 +112,7 @@ export default function AdminCreateEventPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               className="rounded-lg border border-border-dark bg-bg-dark px-3 py-2.5 text-text-primary outline-none focus:border-accent-blue"
-              placeholder="VD: Giải Dong Anh Mùa 1"
+              placeholder="VD: Giải GVG Mùa 1"
             />
           </label>
 

@@ -175,7 +175,7 @@ export default async function EventsPage() {
                   DANH SÁCH SỰ KIỆN
                 </h1>
                 <p className="mt-3 max-w-xl text-sm text-text-secondary">
-                  Theo dõi các giải đấu esports Đông Anh — lịch thi đấu, giải thưởng và kết quả.
+                  Theo dõi các giải đấu GVG - lịch thi đấu, giải thưởng và kết quả.
                 </p>
               </div>
               <div className="flex w-full shrink-0 flex-col gap-2 md:w-auto md:min-w-[280px]">

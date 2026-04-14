@@ -38,7 +38,17 @@ Environment variables can be customized via a `.env` file in the project root:
 NEXTAUTH_SECRET=your-production-secret
 ROOT_USERNAME=root
 ROOT_PASSWORD=root123456
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=your-email@example.com
+SMTP_PASS=your-email-password-or-app-password
+SMTP_FROM=your-email@example.com
+GVG_REGISTER_TO_EMAIL=wwmvnrishingwind@gmail.com
 ```
+
+Ghi chú: Email nhận đăng ký GVG có thể chỉnh trực tiếp trong trang Admin, mục Cài đặt email đăng ký GVG.
+SMTP cũng có thể cấu hình trực tiếp trong trang Admin, mục Cấu hình SMTP.
 
 ### Option 2: Local Development
 
@@ -81,6 +91,7 @@ curl -X POST http://localhost:3000/api/seed
 | Route | Access | Description |
 |---|---|---|
 | `/` | Public | Team rankings overview |
+| `/dang-ky` | Public | GVG guild registration form |
 | `/events` | Public | Event list |
 | `/events/[id]` | Public | Event detail (overview, rankings, matches) |
 | `/vod` | Public | VOD gallery |
@@ -109,3 +120,5 @@ curl -X POST http://localhost:3000/api/seed
 | `/api/vods` | GET/POST | Public/Authenticated |
 | `/api/vods/[id]` | PATCH/DELETE | Owner/Admin |
 | `/api/upload` | POST | Authenticated |
+| `/api/admin/settings/gvg-register-email` | GET/PATCH | Admin/Root |
+| `/api/admin/settings/smtp` | GET/PATCH | Admin/Root |

@@ -117,7 +117,7 @@ export default async function VodPage() {
               VOD - NEON OBSERVATORY
             </h1>
             <p className="mt-2 max-w-2xl text-text-secondary">
-              Replays and highlights from Dong Anh Esports. Watch full matches and clutch moments on
+              Replays and highlights from the GVG tournament. Watch full matches and clutch moments on
               YouTube.
             </p>
           </div>

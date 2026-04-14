@@ -14,16 +14,17 @@ export default function Navbar() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-accent-blue to-accent-purple">
-            <span className="text-sm font-bold text-white">DA</span>
+            <span className="text-sm font-bold text-white">GV</span>
           </div>
           <span className="text-lg font-bold tracking-tight text-text-primary">
-            DONG ANH <span className="text-accent-blue">ESPORTS</span>
+            GVG TOURNAMENT
           </span>
         </Link>
 
         <div className="hidden items-center gap-1 md:flex">
           <NavLink href="/">Trang Chu</NavLink>
           <NavLink href="/bxh">BXH</NavLink>
+          <NavLink href="/dang-ky">Dang Ky GVG</NavLink>
           <NavLink href="/events">Su Kien</NavLink>
           <NavLink href="/vod">VOD</NavLink>
           {user?.role === "user" && <NavLink href="/my-team">Doi Cua Toi</NavLink>}
@@ -85,6 +86,7 @@ export default function Navbar() {
           <div className="flex flex-col gap-2">
             <MobileNavLink href="/" onClick={() => setMenuOpen(false)}>Trang Chu</MobileNavLink>
             <MobileNavLink href="/bxh" onClick={() => setMenuOpen(false)}>BXH</MobileNavLink>
+            <MobileNavLink href="/dang-ky" onClick={() => setMenuOpen(false)}>Dang Ky GVG</MobileNavLink>
             <MobileNavLink href="/events" onClick={() => setMenuOpen(false)}>Su Kien</MobileNavLink>
             <MobileNavLink href="/vod" onClick={() => setMenuOpen(false)}>VOD</MobileNavLink>
             {user?.role === "user" && (

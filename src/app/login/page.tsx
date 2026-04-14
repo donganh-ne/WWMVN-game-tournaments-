@@ -42,7 +42,7 @@ export default function LoginPage() {
       <div className="w-full max-w-md rounded-2xl border border-border-dark bg-bg-card p-8 shadow-xl shadow-black/40">
         <div className="mb-8 text-center">
           <p className="mb-2 bg-gradient-to-r from-accent-cyan via-accent-blue to-accent-purple bg-clip-text text-2xl font-black tracking-tight text-transparent">
-            DA ESPORTS
+            GVG PLATFORM
           </p>
           <h1 className="text-xl font-bold tracking-wide text-text-primary">ĐĂNG NHẬP</h1>
           <p className="mt-2 text-sm text-text-secondary">Nhập thông tin để tiếp tục</p>
