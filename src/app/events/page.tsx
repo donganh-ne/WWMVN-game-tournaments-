@@ -148,7 +148,7 @@ export default async function EventsPage() {
   }
 
   return (
-    <div className="relative min-h-screen pb-20 pt-22">
+    <div className="relative min-h-screen pb-20 pt-6">
       <div
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(139,92,246,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(6,182,212,0.04)_1px,transparent_1px)] bg-[size:40px_40px] opacity-90"
         aria-hidden

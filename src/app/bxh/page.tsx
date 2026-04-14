@@ -7,11 +7,6 @@ import type { Types } from "mongoose";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = {
-  title: "Bảng Xếp Hạng | Dong Anh Esports",
-  description: "Bảng xếp hạng sức mạnh guild – xếp hạng phong độ các đội tuyển dựa trên kết quả thi đấu.",
-};
-
 type LeanTeam = {
   _id: Types.ObjectId;
   name: string;
@@ -59,6 +54,14 @@ function topRankEmoji(rank: number): string | null {
   return null;
 }
 
+function weekUpdateLabel(): string {
+  const now = new Date();
+  const start = new Date(now.getFullYear(), 0, 1);
+  const days = Math.floor((now.getTime() - start.getTime()) / 86400000);
+  const week = Math.min(53, Math.max(1, Math.ceil((days + start.getDay() + 1) / 7)));
+  return `TUẦN ${week}`;
+}
+
 export default async function RankingPage() {
   await dbConnect();
 
@@ -96,12 +99,10 @@ export default async function RankingPage() {
     .sort((a, b) => b.totalPoints - a.totalPoints);
 
   const totalPointsPool = ranked.reduce((sum, r) => sum + r.totalPoints, 0);
-
   const recentEvents = eventsRaw.slice(0, 8);
 
   return (
-    <div className="min-h-screen bg-bg-dark pt-16">
-      {/* Top banner */}
+    <div className="min-h-screen bg-bg-dark">
       <div className="border-b border-border-dark bg-gradient-to-r from-bg-card via-bg-card-hover/60 to-bg-card py-2.5 shadow-[0_0_40px_rgba(59,130,246,0.08)]">
         <p className="text-center text-[10px] font-bold uppercase tracking-[0.4em] text-text-muted sm:text-xs">
           BẢNG XẾP HẠNG ESPORTS TOÀN CẦU
@@ -112,6 +113,9 @@ export default async function RankingPage() {
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_90%_60%_at_50%_-30%,rgba(6,182,212,0.18),transparent_55%)]" />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_40%_at_80%_50%,rgba(139,92,246,0.12),transparent_50%)]" />
         <div className="relative mx-auto max-w-6xl text-center">
+          <p className="mb-3 inline-flex rounded-full border border-accent-cyan/35 bg-accent-cyan/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-accent-cyan">
+            Cập nhật {weekUpdateLabel()}
+          </p>
           <h1 className="bg-gradient-to-r from-accent-cyan via-accent-blue to-accent-purple bg-clip-text text-3xl font-extrabold tracking-tight text-transparent drop-shadow-[0_0_30px_rgba(59,130,246,0.35)] sm:text-4xl md:text-5xl">
             BẢNG XẾP HẠNG SỨC MẠNH GUILD
           </h1>
@@ -128,15 +132,87 @@ export default async function RankingPage() {
               <h2 className="text-lg font-semibold text-text-primary">Bảng xếp hạng</h2>
               <p className="text-sm text-text-muted">Điểm tích lũy từ mọi giải đấu</p>
             </div>
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[880px] text-left text-sm">
+
+            <div className="md:hidden">
+              {ranked.length === 0 && <p className="px-6 py-8 text-center text-text-muted">Chưa có đội tuyển nào.</p>}
+              <ul className="divide-y divide-border-dark/80">
+                {ranked.map((row, index) => {
+                  const rank = index + 1;
+                  const emoji = topRankEmoji(rank);
+                  const form = buildRecentForm(row.team._id, eventsRaw);
+
+                  return (
+                    <li key={teamIdKey(row.team._id)} className="space-y-3 px-4 py-4">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-2">
+                          {emoji ? <span className="text-base leading-none">{emoji}</span> : null}
+                          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border-dark bg-bg-dark text-xs font-bold text-text-primary">
+                            {rank}
+                          </span>
+                        </div>
+                        <div className="text-right text-xs tabular-nums text-text-secondary">
+                          <span className="text-accent-green">{row.wins}W</span>
+                          <span className="mx-1 text-text-muted">/</span>
+                          <span className="text-accent-red">{row.losses}L</span>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-3">
+                        {row.team.image ? (
+                          <Image
+                            src={row.team.image}
+                            alt=""
+                            width={40}
+                            height={40}
+                            className="h-10 w-10 shrink-0 rounded-full border border-border-dark object-cover"
+                          />
+                        ) : (
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border-dark bg-bg-dark text-sm font-bold text-accent-cyan">
+                            {(row.team.name || "?").charAt(0).toUpperCase()}
+                          </div>
+                        )}
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-sm font-semibold text-text-primary">{row.team.name || "—"}</p>
+                          <p className="truncate text-xs text-text-muted">
+                            {row.team.leaderName ? `Đội trưởng: ${row.team.leaderName}` : "Guild Việt Nam"}
+                          </p>
+                        </div>
+                        <p className="text-right text-sm font-semibold tabular-nums text-accent-blue">{row.totalPoints}</p>
+                      </div>
+
+                      <div className="flex items-center gap-1.5">
+                        {form.length > 0 ? (
+                          form.map((ch, i) => (
+                            <span
+                              key={`${teamIdKey(row.team._id)}-f-mobile-${i}`}
+                              className={
+                                ch === "W"
+                                  ? "inline-flex min-w-[1.5rem] items-center justify-center rounded border border-accent-green/40 bg-accent-green/15 px-1.5 py-0.5 text-[10px] font-bold text-accent-green"
+                                  : "inline-flex min-w-[1.5rem] items-center justify-center rounded border border-accent-red/40 bg-accent-red/15 px-1.5 py-0.5 text-[10px] font-bold text-accent-red"
+                              }
+                            >
+                              {ch}
+                            </span>
+                          ))
+                        ) : (
+                          <span className="text-xs text-text-muted">—</span>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            <div className="hidden md:block">
+              <table className="w-full table-fixed text-left text-sm">
                 <thead>
                   <tr className="border-b border-border-dark bg-bg-card-hover/50 text-xs uppercase tracking-wide text-text-muted">
-                    <th className="px-3 py-3 font-medium sm:px-5">Hạng</th>
-                    <th className="px-3 py-3 font-medium sm:px-5">Đội tuyển</th>
-                    <th className="px-3 py-3 text-right font-medium sm:px-5">Điểm sức mạnh</th>
-                    <th className="px-3 py-3 text-right font-medium sm:px-5">Thắng / Thua</th>
-                    <th className="px-3 py-3 font-medium sm:px-5">Lịch sử quốc tế</th>
+                    <th className="w-20 px-3 py-3 font-medium lg:px-4">Hạng</th>
+                    <th className="px-3 py-3 font-medium lg:px-4">Đội tuyển</th>
+                    <th className="w-28 px-3 py-3 text-right font-medium lg:w-36 lg:px-4">Điểm</th>
+                    <th className="w-28 px-3 py-3 text-right font-medium lg:w-36 lg:px-4">W / L</th>
+                    <th className="w-40 px-3 py-3 font-medium lg:w-44 lg:px-4">Phong độ</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -152,9 +228,9 @@ export default async function RankingPage() {
                     return (
                       <tr
                         key={teamIdKey(row.team._id)}
-                        className="border-b border-border-dark/80 transition-colors even:bg-bg-dark/30 hover:bg-bg-card-hover hover:shadow-[inset_0_0_0_1px_rgba(59,130,246,0.12)]"
+                        className="border-b border-border-dark/80 transition-colors even:bg-bg-dark/30 hover:bg-bg-card-hover"
                       >
-                        <td className="px-3 py-3 sm:px-5">
+                        <td className="px-3 py-3 lg:px-4">
                           <div className="flex items-center gap-2">
                             {emoji ? (
                               <span className="text-lg leading-none drop-shadow-[0_0_8px_rgba(255,255,255,0.25)]" aria-hidden>
@@ -162,25 +238,25 @@ export default async function RankingPage() {
                               </span>
                             ) : null}
                             <span
-                              className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-border-dark bg-bg-dark text-sm font-bold ${rankClass}`}
+                              className={`inline-flex h-8 w-8 items-center justify-center rounded-full border border-border-dark bg-bg-dark text-xs font-bold ${rankClass}`}
                             >
                               {rank}
                             </span>
                           </div>
                         </td>
-                        <td className="px-3 py-3 sm:px-5">
-                          <div className="flex items-center gap-3">
+                        <td className="px-3 py-3 lg:px-4">
+                          <div className="flex items-center gap-2">
                             {row.team.image ? (
                               <Image
                                 src={row.team.image}
                                 alt=""
-                                width={44}
-                                height={44}
-                                className="h-11 w-11 shrink-0 rounded-full border border-border-dark object-cover shadow-[0_0_15px_rgba(59,130,246,0.15)]"
+                                width={40}
+                                height={40}
+                                className="h-10 w-10 shrink-0 rounded-full border border-border-dark object-cover"
                               />
                             ) : (
                               <div
-                                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border-dark bg-bg-dark text-sm font-bold ${
+                                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border-dark bg-bg-dark text-sm font-bold ${
                                   rank <= 4 ? rankClass : "text-accent-cyan"
                                 }`}
                               >
@@ -188,22 +264,22 @@ export default async function RankingPage() {
                               </div>
                             )}
                             <div className="min-w-0">
-                              <div className="font-semibold text-text-primary">{row.team.name || "—"}</div>
-                              <div className="truncate text-xs text-text-muted">
+                              <p className="truncate font-semibold text-text-primary">{row.team.name || "—"}</p>
+                              <p className="truncate text-xs text-text-muted">
                                 {row.team.leaderName ? `Đội trưởng: ${row.team.leaderName}` : "Guild Việt Nam"}
-                              </div>
+                              </p>
                             </div>
                           </div>
                         </td>
-                        <td className="px-3 py-3 text-right font-semibold tabular-nums text-accent-blue sm:px-5">
+                        <td className="px-3 py-3 text-right font-semibold tabular-nums text-accent-blue lg:px-4">
                           {row.totalPoints}
                         </td>
-                        <td className="px-3 py-3 text-right tabular-nums text-text-secondary sm:px-5">
+                        <td className="px-3 py-3 text-right tabular-nums text-text-secondary lg:px-4">
                           <span className="text-accent-green">{row.wins}W</span>
                           <span className="mx-1 text-text-muted">/</span>
                           <span className="text-accent-red">{row.losses}L</span>
                         </td>
-                        <td className="px-3 py-3 sm:px-5">
+                        <td className="px-3 py-3 lg:px-4">
                           <div className="flex flex-wrap gap-1">
                             {form.length > 0 ? (
                               form.map((ch, i) => (
@@ -211,8 +287,8 @@ export default async function RankingPage() {
                                   key={`${teamIdKey(row.team._id)}-f-${i}`}
                                   className={
                                     ch === "W"
-                                      ? "inline-flex min-w-[1.5rem] items-center justify-center rounded border border-accent-green/40 bg-accent-green/15 px-1.5 py-0.5 text-[10px] font-bold text-accent-green shadow-[0_0_10px_rgba(16,185,129,0.2)]"
-                                      : "inline-flex min-w-[1.5rem] items-center justify-center rounded border border-accent-red/40 bg-accent-red/15 px-1.5 py-0.5 text-[10px] font-bold text-accent-red shadow-[0_0_10px_rgba(239,68,68,0.15)]"
+                                      ? "inline-flex min-w-[1.5rem] items-center justify-center rounded border border-accent-green/40 bg-accent-green/15 px-1.5 py-0.5 text-[10px] font-bold text-accent-green"
+                                      : "inline-flex min-w-[1.5rem] items-center justify-center rounded border border-accent-red/40 bg-accent-red/15 px-1.5 py-0.5 text-[10px] font-bold text-accent-red"
                                   }
                                 >
                                   {ch}
@@ -228,9 +304,7 @@ export default async function RankingPage() {
                   })}
                 </tbody>
               </table>
-              {ranked.length === 0 && (
-                <p className="px-6 py-10 text-center text-text-muted">Chưa có đội tuyển nào.</p>
-              )}
+              {ranked.length === 0 && <p className="px-6 py-10 text-center text-text-muted">Chưa có đội tuyển nào.</p>}
             </div>
           </div>
 
@@ -242,7 +316,7 @@ export default async function RankingPage() {
                 <li key={teamIdKey(ev._id)}>
                   <Link
                     href={`/events/${teamIdKey(ev._id)}`}
-                    className="flex items-center justify-between gap-3 rounded-lg border border-transparent px-3 py-2 transition-colors hover:border-border-dark hover:bg-bg-card-hover hover:shadow-[0_0_20px_rgba(59,130,246,0.08)]"
+                    className="flex items-center justify-between gap-3 rounded-lg border border-transparent px-3 py-2 transition-colors hover:border-border-dark hover:bg-bg-card-hover"
                   >
                     <span className="min-w-0 truncate font-medium text-text-primary">{ev.name}</span>
                     <span className="shrink-0 text-xs uppercase text-accent-cyan">{ev.status}</span>
@@ -250,35 +324,28 @@ export default async function RankingPage() {
                 </li>
               ))}
             </ul>
-            {recentEvents.length === 0 && (
-              <p className="text-sm text-text-muted">Chưa có sự kiện nào.</p>
-            )}
+            {recentEvents.length === 0 && <p className="text-sm text-text-muted">Chưa có sự kiện nào.</p>}
           </section>
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-20 lg:self-start">
           <div className="rounded-xl border border-border-dark bg-bg-card p-4 shadow-[0_0_40px_rgba(59,130,246,0.06)] sm:p-5">
-            <h3 className="text-sm font-bold uppercase tracking-[0.15em] text-text-secondary">
-              Sức mạnh đội tuyển
-            </h3>
+            <h3 className="text-sm font-bold uppercase tracking-[0.15em] text-text-secondary">Sức mạnh đội tuyển</h3>
             <p className="mt-1 text-xs text-text-muted">Phần trăm điểm trên tổng điểm toàn giải</p>
             <ul className="mt-4 space-y-4">
               {ranked.slice(0, 8).map((row, index) => {
-                const pct =
-                  totalPointsPool > 0 ? Math.round((row.totalPoints / totalPointsPool) * 1000) / 10 : 0;
+                const pct = totalPointsPool > 0 ? Math.round((row.totalPoints / totalPointsPool) * 1000) / 10 : 0;
                 return (
                   <li key={teamIdKey(row.team._id)}>
                     <div className="mb-1 flex justify-between text-xs">
                       <span className="truncate font-medium text-text-primary">
                         {index + 1}. {row.team.name || "Đội"}
                       </span>
-                      <span className="shrink-0 tabular-nums text-accent-purple drop-shadow-[0_0_8px_rgba(139,92,246,0.35)]">
-                        {pct}%
-                      </span>
+                      <span className="shrink-0 tabular-nums text-accent-purple">{pct}%</span>
                     </div>
                     <div className="h-2 overflow-hidden rounded-full bg-bg-dark shadow-inner">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-accent-cyan via-accent-blue to-accent-purple shadow-[0_0_12px_rgba(59,130,246,0.45)]"
+                        className="h-full rounded-full bg-gradient-to-r from-accent-cyan via-accent-blue to-accent-purple"
                         style={{ width: `${Math.min(100, pct)}%` }}
                       />
                     </div>
@@ -286,21 +353,17 @@ export default async function RankingPage() {
                 );
               })}
             </ul>
-            {ranked.length === 0 && (
-              <p className="mt-4 text-sm text-text-muted">Không có dữ liệu.</p>
-            )}
+            {ranked.length === 0 && <p className="mt-4 text-sm text-text-muted">Không có dữ liệu.</p>}
           </div>
 
           <div
             id="ve-he-thong"
             className="rounded-xl border border-border-dark bg-gradient-to-b from-bg-card to-bg-dark/80 p-4 shadow-[0_0_35px_rgba(139,92,246,0.08)] sm:p-5"
           >
-            <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-text-primary">
-              Về hệ thống xếp hạng
-            </h3>
+            <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-text-primary">Về hệ thống xếp hạng</h3>
             <p className="mt-2 text-xs leading-relaxed text-text-secondary">
-              Thuật toán Cinematic AI tổng hợp kết quả từ các giải đấu, trọng số theo thời gian và đối thủ để
-              phản ánh phong độ thực tế của từng guild.
+              Thuật toán Cinematic AI tổng hợp kết quả từ các giải đấu, trọng số theo thời gian và đối thủ để phản
+              ánh phong độ thực tế của từng guild.
             </p>
             <ul className="mt-4 space-y-3 text-xs text-text-secondary">
               <li className="flex gap-2">
@@ -324,7 +387,7 @@ export default async function RankingPage() {
             </ul>
             <Link
               href="/events"
-              className="mt-5 inline-flex w-full items-center justify-center rounded-lg border border-accent-blue/40 bg-accent-blue/10 py-2.5 text-xs font-bold uppercase tracking-wider text-accent-blue shadow-[0_0_20px_rgba(59,130,246,0.2)] transition hover:border-accent-cyan/50 hover:bg-accent-cyan/10 hover:text-accent-cyan hover:shadow-[0_0_24px_rgba(6,182,212,0.25)]"
+              className="mt-5 inline-flex w-full items-center justify-center rounded-lg border border-accent-blue/40 bg-accent-blue/10 py-2.5 text-xs font-bold uppercase tracking-wider text-accent-blue transition hover:border-accent-cyan/50 hover:bg-accent-cyan/10 hover:text-accent-cyan"
             >
               TÌM HIỂU THÊM
             </Link>

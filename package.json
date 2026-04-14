@@ -15,7 +15,6 @@
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.2",
     "bcryptjs": "^3.0.2",
-    "framer-motion": "^12.38.0",
     "mongoose": "^8.13.1",
     "next": "^15.3.0",
     "next-auth": "^4.24.11",

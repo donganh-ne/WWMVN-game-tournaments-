@@ -181,7 +181,7 @@ export default function MyTeamPage() {
   }
 
   return (
-    <div className="min-h-screen bg-bg-dark pt-16">
+    <div className="min-h-screen bg-bg-dark">
       {/* Banner header — Stitch: KINETIC APEX | ĐĂNG KÝ GIẢI ĐẤU */}
       <header className="relative overflow-hidden border-b border-border-dark bg-gradient-to-r from-bg-card via-bg-card-hover/80 to-bg-card">
         <div

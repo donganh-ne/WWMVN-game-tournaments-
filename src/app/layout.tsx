@@ -3,7 +3,6 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import SessionProvider from "@/components/providers/SessionProvider";
 import Navbar from "@/components/layout/Navbar";
-import PageTransition from "@/components/layout/PageTransition";
 
 const inter = Inter({ subsets: ["latin", "vietnamese"] });
 
@@ -18,9 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={inter.className}>
         <SessionProvider>
           <Navbar />
-          <main>
-            <PageTransition>{children}</PageTransition>
-          </main>
+          <main className="pt-16">{children}</main>
         </SessionProvider>
       </body>
     </html>

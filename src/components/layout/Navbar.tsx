@@ -23,7 +23,7 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-1 md:flex">
           <NavLink href="/">Trang Chu</NavLink>
-          <NavLink href="/ranking">Xếp Hạng</NavLink>
+          <NavLink href="/bxh">BXH</NavLink>
           <NavLink href="/events">Su Kien</NavLink>
           <NavLink href="/vod">VOD</NavLink>
           {user?.role === "user" && <NavLink href="/my-team">Doi Cua Toi</NavLink>}
@@ -84,7 +84,7 @@ export default function Navbar() {
         <div className="border-t border-border-dark bg-bg-dark px-4 py-3 md:hidden">
           <div className="flex flex-col gap-2">
             <MobileNavLink href="/" onClick={() => setMenuOpen(false)}>Trang Chu</MobileNavLink>
-            <MobileNavLink href="/ranking" onClick={() => setMenuOpen(false)}>Xếp Hạng</MobileNavLink>
+            <MobileNavLink href="/bxh" onClick={() => setMenuOpen(false)}>BXH</MobileNavLink>
             <MobileNavLink href="/events" onClick={() => setMenuOpen(false)}>Su Kien</MobileNavLink>
             <MobileNavLink href="/vod" onClick={() => setMenuOpen(false)}>VOD</MobileNavLink>
             {user?.role === "user" && (

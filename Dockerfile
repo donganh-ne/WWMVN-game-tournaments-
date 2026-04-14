@@ -5,20 +5,7 @@ WORKDIR /app
 COPY package.json package-lock.json* ./
 RUN npm install
 
-# ---- Stage 2: Development runner (hot reload) ----
-FROM node:22-alpine AS dev
-WORKDIR /app
-
-ENV NEXT_TELEMETRY_DISABLED=1
-
-COPY package.json package-lock.json* ./
-RUN npm install
-COPY . .
-
-EXPOSE 3000
-CMD ["npm", "run", "dev", "--", "--hostname", "0.0.0.0", "--port", "3000"]
-
-# ---- Stage 3: Build the application ----
+# ---- Stage 2: Build the application ----
 FROM node:22-alpine AS builder
 WORKDIR /app
 
@@ -28,7 +15,7 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 
-# ---- Stage 4: Production runner ----
+# ---- Stage 3: Production runner ----
 FROM node:22-alpine AS runner
 WORKDIR /app
 
