@@ -1,5 +1,5 @@
 import Link from "next/link";
-const HERO_VIDEO = "http://yysls-build-na.fp.ps.easebar.com/file/69ccc4a729de9e8c031f8ab6LjLNbD2B03";
+const HERO_VIDEO = "/hero-video.mp4";
 
 export default function HomePage() {
   return (
