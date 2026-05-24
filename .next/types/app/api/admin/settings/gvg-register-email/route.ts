@@ -1,4 +1,4 @@
-// File: D:\code\src\app\api\admin\settings\gvg-register-email\route.ts
+// File: D:\Project\WWMVN-game-tournaments-\src\app\api\admin\settings\gvg-register-email\route.ts
 import * as entry from '../../../../../../../src/app/api/admin/settings/gvg-register-email/route.js'
 import type { NextRequest } from 'next/server.js'
 

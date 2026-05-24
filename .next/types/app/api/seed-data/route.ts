@@ -1,4 +1,4 @@
-// File: D:\code\src\app\api\seed-data\route.ts
+// File: D:\Project\WWMVN-game-tournaments-\src\app\api\seed-data\route.ts
 import * as entry from '../../../../../src/app/api/seed-data/route.js'
 import type { NextRequest } from 'next/server.js'
 

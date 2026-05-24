@@ -1,4 +1,4 @@
-// File: D:\code\src\app\my-team\page.tsx
+// File: D:\Project\WWMVN-game-tournaments-\src\app\my-team\page.tsx
 import * as entry from '../../../../src/app/my-team/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 

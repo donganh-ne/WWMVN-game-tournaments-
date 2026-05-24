@@ -4,6 +4,7 @@ import { useSession } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import ImageCropper from "@/components/ui/ImageCropper";
 
 type TeamPayload = {
   name: string;
@@ -28,6 +29,7 @@ export default function MyTeamPage() {
   const [uploading, setUploading] = useState(false);
   const [message, setMessage] = useState<{ type: "ok" | "err"; text: string } | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [cropFile, setCropFile] = useState<File | null>(null);
 
   const loadTeam = useCallback(async () => {
     setLoading(true);
@@ -63,12 +65,13 @@ export default function MyTeamPage() {
     if (status === "unauthenticated") setLoading(false);
   }, [status, loadTeam]);
 
-  async function uploadFile(file: File) {
+  async function uploadFile(fileOrBlob: File | Blob) {
     setUploading(true);
     setMessage(null);
     try {
       const fd = new FormData();
-      fd.append("file", file);
+      const filename = fileOrBlob instanceof File ? fileOrBlob.name : "cropped.png";
+      fd.append("file", fileOrBlob, filename);
       const res = await fetch("/api/upload", { method: "POST", body: fd, credentials: "include" });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -84,16 +87,26 @@ export default function MyTeamPage() {
     }
   }
 
+  function handleCropComplete(blob: Blob, _previewUrl: string) {
+    setCropFile(null);
+    void uploadFile(blob);
+  }
+
+  function openCropper(file: File) {
+    if (!file.type.startsWith("image/")) return;
+    setCropFile(file);
+  }
+
   function onDrop(e: React.DragEvent) {
     e.preventDefault();
     setDragActive(false);
     const file = e.dataTransfer.files?.[0];
-    if (file && file.type.startsWith("image/")) void uploadFile(file);
+    if (file) openCropper(file);
   }
 
   function onFileInput(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
-    if (file) void uploadFile(file);
+    if (file) openCropper(file);
     e.target.value = "";
   }
 
@@ -181,20 +194,24 @@ export default function MyTeamPage() {
   }
 
   return (
-    <div className="min-h-screen bg-bg-dark">
-      {/* Banner header — Stitch: KINETIC APEX | ĐĂNG KÝ GIẢI ĐẤU */}
-      <header className="relative overflow-hidden border-b border-border-dark bg-gradient-to-r from-bg-card via-bg-card-hover/80 to-bg-card">
+    <div className="min-h-screen bg-bg-primary pt-16">
+      {/* Wuxia background — bamboo forest (clan hall) */}
+      <div className="pointer-events-none fixed inset-0 z-0 opacity-[0.20]" aria-hidden>
         <div
-          className="pointer-events-none absolute inset-0 opacity-[0.12]"
-          style={{
-            backgroundImage:
-              "linear-gradient(105deg, transparent 40%, rgba(56, 189, 248, 0.15) 50%, transparent 60%)",
-          }}
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: "url(https://images.unsplash.com/photo-1518156679553-4f23e7beefd3?w=1920&q=80)" }}
         />
+      </div>
+      <div
+        className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-bg-primary/92 via-bg-primary/65 to-bg-primary/95"
+        aria-hidden
+      />
+      {/* Banner header */}
+      <header className="relative overflow-hidden border-b border-gold-primary/8 bg-gradient-to-r from-ink-surface via-ink-elevated/40 to-ink-surface">
         <div className="relative mx-auto max-w-5xl px-4 py-5 sm:px-6 lg:px-8">
-          <p className="text-center text-xs font-bold uppercase tracking-[0.35em] text-text-primary sm:text-sm">
-            <span className="text-accent-cyan">KINETIC APEX</span>
-            <span className="mx-2 text-text-muted">|</span>
+          <p className="text-center font-display text-xs font-semibold uppercase tracking-[0.25em] text-gold-primary sm:text-sm">
+            <span>Môn Phái Của Bạn</span>
+            <span className="mx-2 text-stone-gray">|</span>
             <span>ĐĂNG KÝ GIẢI ĐẤU</span>
           </p>
         </div>
@@ -203,27 +220,27 @@ export default function MyTeamPage() {
       <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <h1 className="text-2xl font-black uppercase tracking-tight text-text-primary sm:text-3xl">
-              ĐĂNG KÝ & CHỈNH SỬA ĐỘI TUYỂN
+            <h1 className="font-display text-2xl font-bold text-mist-white sm:text-3xl">
+              Đăng Ký & Chỉnh Sửa Đội Tuyển
             </h1>
-            <p className="mt-2 text-text-secondary">
+            <p className="mt-2 text-mist-gray">
               Cập nhật logo, tên đội, bang chủ và danh sách thành viên tham gia giải đấu.
             </p>
           </div>
-          <span className="inline-flex shrink-0 items-center rounded-md border border-accent-orange/35 bg-accent-orange/10 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-accent-orange">
+          <span className="inline-flex shrink-0 items-center rounded-full border border-gold-primary/25 bg-gold-primary/8 px-3 py-1.5 font-display text-xs font-semibold uppercase tracking-[0.12em] text-gold-primary">
             FIRST STAND 2024
           </span>
         </div>
 
         {/* Requirements checklist — green check_circle */}
-        <ul className="mb-8 space-y-3 rounded-xl border border-border-dark bg-bg-card p-4 sm:p-5">
+        <ul className="mb-8 space-y-3 rounded-3xl border border-gold-primary/8 bg-ink-surface p-5">
           {[
             "Tối thiểu 5 thành viên chính thức.",
             "Logo đội tuyển định dạng PNG/JPG (Min 500x500px).",
             "Tất cả thành viên phải trên 16 tuổi.",
           ].map((text) => (
-            <li key={text} className="flex items-start gap-3 text-sm text-text-secondary sm:text-base">
-              <span className="mt-0.5 shrink-0 text-accent-green" aria-hidden>
+            <li key={text} className="flex items-start gap-3 text-sm text-mist-gray sm:text-base">
+              <span className="mt-0.5 shrink-0 text-jade-light" aria-hidden>
                 <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
                 </svg>
@@ -241,7 +258,7 @@ export default function MyTeamPage() {
 
         <form
           onSubmit={handleSave}
-          className="rounded-2xl border border-border-dark bg-bg-card p-6 shadow-xl sm:p-8"
+          className="rounded-3xl border border-gold-primary/10 bg-ink-surface p-6 shadow-[0_0_60px_-20px_rgba(0,0,0,0.4)] sm:p-8"
         >
           {/* LOGO ĐỘI + upload_file + add — Stitch */}
           <div className="mb-2 flex items-center justify-between gap-3">
@@ -438,6 +455,16 @@ export default function MyTeamPage() {
           </div>
         </form>
       </div>
+
+      {/* Image cropper modal */}
+      {cropFile && (
+        <ImageCropper
+          file={cropFile}
+          aspect={1}
+          onCrop={handleCropComplete}
+          onCancel={() => setCropFile(null)}
+        />
+      )}
     </div>
   );
 }

@@ -38,64 +38,90 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-bg-dark px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl border border-border-dark bg-bg-card p-8 shadow-xl shadow-black/40">
-        <div className="mb-8 text-center">
-          <p className="mb-2 bg-gradient-to-r from-accent-cyan via-accent-blue to-accent-purple bg-clip-text text-2xl font-black tracking-tight text-transparent">
-            GVG PLATFORM
-          </p>
-          <h1 className="text-xl font-bold tracking-wide text-text-primary">ĐĂNG NHẬP</h1>
-          <p className="mt-2 text-sm text-text-secondary">Nhập thông tin để tiếp tục</p>
-        </div>
+    <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-bg-primary px-4 py-12">
+      {/* Wuxia background — ornate gateway to misty mountains */}
+      <div className="pointer-events-none fixed inset-0 z-0 opacity-[0.20]" aria-hidden>
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: "url(https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80)" }}
+        />
+      </div>
+      <div
+        className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-bg-primary/90 via-bg-primary/70 to-bg-primary/95"
+        aria-hidden
+      />
 
-        <form onSubmit={handleSubmit} className="space-y-5">
-          <div>
-            <label htmlFor="username" className="mb-1.5 block text-sm font-medium text-text-secondary">
-              Tên đăng nhập
-            </label>
-            <input
-              id="username"
-              name="username"
-              type="text"
-              autoComplete="username"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              required
-              className="w-full rounded-lg border border-border-dark bg-bg-dark px-4 py-2.5 text-text-primary outline-none ring-accent-blue/30 transition placeholder:text-text-muted focus:border-accent-blue focus:ring-2"
-              placeholder="username"
-            />
-          </div>
-          <div>
-            <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-text-secondary">
-              Mật khẩu
-            </label>
-            <input
-              id="password"
-              name="password"
-              type="password"
-              autoComplete="current-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              className="w-full rounded-lg border border-border-dark bg-bg-dark px-4 py-2.5 text-text-primary outline-none ring-accent-blue/30 transition placeholder:text-text-muted focus:border-accent-blue focus:ring-2"
-              placeholder="••••••••"
-            />
-          </div>
-
-          {error && (
-            <p className="rounded-lg border border-accent-red/40 bg-accent-red/10 px-3 py-2 text-sm text-accent-red">
-              {error}
+      {/* ── Scroll-Form Card (Double-Bezel) ── */}
+      <div className="relative w-full max-w-md rounded-[2rem] border border-gold-primary/15 bg-ink-surface p-[1.5px] shadow-[0_0_60px_-20px_rgba(184,147,78,0.1)]">
+        <div className="relative rounded-[calc(2rem-2px)] bg-gradient-to-br from-ink-surface via-ink-dark to-ink-surface p-8 shadow-[inset_0_1px_1px_rgba(255,255,255,0.03)]">
+          {/* Vermillion seal branding */}
+          <div className="mb-8 text-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-vermilion/25 bg-vermilion/8 px-3 py-1 font-display text-[10px] font-semibold uppercase tracking-[0.2em] text-vermilion">
+              <span className="h-1.5 w-1.5 rounded-full bg-vermilion" />
+              GVG TOURNAMENT
+            </span>
+            <h1 className="mt-4 font-display text-2xl font-bold text-mist-white">Đăng Nhập</h1>
+            <p className="mt-2 font-heading text-sm text-mist-gray">
+              Nhập thông tin để bước vào giang hồ
             </p>
-          )}
+          </div>
 
-          <button
-            type="submit"
-            disabled={pending}
-            className="w-full rounded-lg bg-accent-blue py-3 text-sm font-semibold text-white shadow-lg shadow-accent-blue/25 transition hover:bg-blue-600 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {pending ? "Đang đăng nhập…" : "Đăng nhập"}
-          </button>
-        </form>
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div>
+              <label
+                htmlFor="username"
+                className="mb-1.5 block text-sm font-medium text-mist-gray"
+              >
+                Tên đăng nhập
+              </label>
+              <input
+                id="username"
+                name="username"
+                type="text"
+                autoComplete="username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                required
+                className="w-full rounded-2xl border border-gold-primary/10 bg-ink-dark px-4 py-3 text-mist-white outline-none transition placeholder:text-stone-gray focus:border-gold-primary/40 focus:ring-2 focus:ring-gold-primary/10"
+                placeholder="username"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="password"
+                className="mb-1.5 block text-sm font-medium text-mist-gray"
+              >
+                Mật khẩu
+              </label>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                className="w-full rounded-2xl border border-gold-primary/10 bg-ink-dark px-4 py-3 text-mist-white outline-none transition placeholder:text-stone-gray focus:border-gold-primary/40 focus:ring-2 focus:ring-gold-primary/10"
+                placeholder="••••••••"
+              />
+            </div>
+
+            {error && (
+              <p className="rounded-2xl border border-vermilion/25 bg-vermilion/8 px-4 py-3 text-sm text-vermilion">
+                {error}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              disabled={pending}
+              className="w-full rounded-full bg-gold-primary px-6 py-3.5 text-sm font-bold uppercase tracking-[0.1em] text-ink-black shadow-[0_0_40px_-8px_rgba(184,147,78,0.3)] transition hover:bg-gold-light hover:shadow-[0_0_56px_-8px_rgba(184,147,78,0.45)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {pending ? "Đang đăng nhập…" : "Đăng Nhập"}
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   );

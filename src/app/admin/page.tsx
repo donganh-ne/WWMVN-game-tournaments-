@@ -259,15 +259,26 @@ export default function AdminDashboardPage() {
   }
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-bg-dark px-4 py-8">
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-8 flex flex-col gap-2 border-b border-border-dark pb-6">
-          <h1 className="font-heading text-3xl font-bold tracking-tight text-text-primary">
-            Bảng điều khiển <span className="text-accent-cyan">Admin</span>
+    <div className="min-h-[calc(100vh-4rem)] bg-bg-primary px-4 py-8">
+      {/* Wuxia background — command pavilion */}
+      <div className="pointer-events-none fixed inset-0 z-0 opacity-[0.18]" aria-hidden>
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: "url(https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?w=1920&q=80)" }}
+        />
+      </div>
+      <div
+        className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-bg-primary/92 via-bg-primary/70 to-bg-primary/95"
+        aria-hidden
+      />
+      <div className="relative z-10 mx-auto max-w-6xl">
+        <div className="mb-8 flex flex-col gap-2 border-b border-gold-primary/10 pb-6">
+          <h1 className="font-display text-3xl font-bold text-mist-white">
+            Thiên Đình <span className="text-gold-primary">Admin</span>
           </h1>
-          <p className="text-sm text-text-secondary">
-            Xin chào, <span className="text-text-primary">{session?.user?.name}</span>{" "}
-            <span className="rounded bg-accent-purple/20 px-2 py-0.5 text-xs font-semibold uppercase text-accent-purple">
+          <p className="text-sm text-mist-gray">
+            Xin chào, <span className="text-mist-white">{session?.user?.name}</span>{" "}
+            <span className="rounded-full bg-gold-primary/15 px-2 py-0.5 font-display text-xs font-semibold uppercase text-gold-primary">
               {role}
             </span>
           </p>
@@ -283,10 +294,10 @@ export default function AdminDashboardPage() {
           <p className="text-text-muted">Đang tải thống kê...</p>
         ) : counts ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <StatCard label="Tổng người dùng" value={counts.users} accent="text-accent-blue" border="border-accent-blue/30" />
-            <StatCard label="Tổng sự kiện" value={counts.events} accent="text-accent-purple" border="border-accent-purple/30" />
-            <StatCard label="Tổng đội" value={counts.teams} accent="text-accent-cyan" border="border-accent-cyan/30" />
-            <StatCard label="Tổng VOD" value={counts.vods} accent="text-accent-green" border="border-accent-green/30" />
+            <StatCard label="Tổng người dùng" value={counts.users} accent="text-gold-primary" border="border-gold-primary/20" />
+            <StatCard label="Tổng sự kiện" value={counts.events} accent="text-vermilion" border="border-vermilion/20" />
+            <StatCard label="Tổng đội" value={counts.teams} accent="text-jade-light" border="border-jade-light/20" />
+            <StatCard label="Tổng VOD" value={counts.vods} accent="text-qi-azure" border="border-qi-azure/20" />
           </div>
         ) : null}
 
@@ -502,7 +513,7 @@ function StatCard({
 }) {
   return (
     <div
-      className={`rounded-xl border ${border} bg-bg-card p-6 transition-colors hover:bg-bg-card-hover`}
+      className={`rounded-3xl border ${border} bg-ink-surface p-6 transition-colors hover:bg-ink-elevated`}
     >
       <p className="text-sm font-medium text-text-muted">{label}</p>
       <p className={`mt-2 text-4xl font-bold tabular-nums ${accent}`}>{value}</p>

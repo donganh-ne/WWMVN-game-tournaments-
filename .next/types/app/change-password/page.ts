@@ -1,4 +1,4 @@
-// File: D:\code\src\app\change-password\page.tsx
+// File: D:\Project\WWMVN-game-tournaments-\src\app\change-password\page.tsx
 import * as entry from '../../../../src/app/change-password/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 

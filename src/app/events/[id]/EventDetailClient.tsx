@@ -53,24 +53,6 @@ function abbrevTeam(name: string | null | undefined): string {
   return n.slice(0, 3).toUpperCase().padEnd(3, "·");
 }
 
-function teamTag(name: string | null | undefined): string {
-  const n = (name ?? "?").trim();
-  const w = n.split(/\s+/)[0] ?? n;
-  return w.replace(/[^a-zA-Z0-9]/g, "").slice(0, 4).toUpperCase() || "?";
-}
-
-function groupTeamsIntoRegions(teams: SerializedEventTeamEntry[]) {
-  const regionTags = ["LCK", "LPL", "LEC", "LCS", "VCS"];
-  const out: { region: string; headline: string; entries: SerializedEventTeamEntry[] }[] = [];
-  for (let i = 0; i < teams.length; i += 2) {
-    const slice = teams.slice(i, i + 2);
-    const region = regionTags[Math.floor(i / 2) % regionTags.length];
-    const headline = slice.map((e) => teamTag(e.team?.name)).join(" · ");
-    out.push({ region, headline, entries: slice });
-  }
-  return out;
-}
-
 function matchesByRound(matches: SerializedMatchDetail[]) {
   const map = new Map<string, SerializedMatchDetail[]>();
   for (const m of matches) {
@@ -90,13 +72,13 @@ function isMatchFinished(m: SerializedMatchDetail) {
 function statusLabel(status: SerializedEventDetail["status"]) {
   switch (status) {
     case "active":
-      return { text: "Đang diễn ra", className: "bg-accent-green/15 text-accent-green border-accent-green/40" };
+      return { text: "Đang diễn ra", className: "bg-vermilion/10 text-vermilion border-vermilion/25" };
     case "draft":
-      return { text: "Sắp tới", className: "bg-accent-blue/15 text-accent-blue border-accent-blue/40" };
+      return { text: "Sắp tới", className: "bg-jade-light/10 text-jade-light border-jade-light/20" };
     case "completed":
-      return { text: "Đã hoàn thành", className: "bg-bg-card text-text-muted border-border-dark" };
+      return { text: "Đã hoàn thành", className: "bg-stone-gray/5 text-stone-gray border-stone-gray/15" };
     default:
-      return { text: status, className: "bg-bg-card text-text-muted border-border-dark" };
+      return { text: status, className: "bg-stone-gray/5 text-stone-gray border-stone-gray/15" };
   }
 }
 
@@ -132,7 +114,6 @@ function EventDetailTabsInner({ event, matches }: Props) {
     return a.losses - b.losses;
   });
 
-  const regionGroups = useMemo(() => groupTeamsIntoRegions(event.teams), [event.teams]);
   const roundGroups = useMemo(() => matchesByRound(matches), [matches]);
   const bracketColumns = useMemo(() => roundGroups.slice(0, 4), [roundGroups]);
 
@@ -154,8 +135,19 @@ function EventDetailTabsInner({ event, matches }: Props) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 pb-16 pt-8">
+      {/* Wuxia background — dramatic mountain scenery (battle arena) */}
+      <div className="pointer-events-none fixed inset-0 z-0 opacity-[0.22]" aria-hidden>
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: "url(https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=1920&q=80)" }}
+        />
+      </div>
+      <div
+        className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-bg-primary/92 via-bg-primary/70 to-bg-primary/95"
+        aria-hidden
+      />
       {/* Banner */}
-      <div className="relative mb-10 overflow-hidden rounded-2xl border border-border-dark bg-bg-card shadow-[0_0_60px_-12px_rgba(139,92,246,0.35),0_0_40px_-8px_rgba(6,182,212,0.2)]">
+      <div className="relative mb-10 overflow-hidden rounded-[2rem] border border-gold-primary/15 bg-ink-surface shadow-[0_0_60px_-20px_rgba(184,147,78,0.1)]">
         <div className="relative aspect-[21/9] min-h-[200px] w-full md:aspect-[3/1]">
           {event.image ? (
             <Image
@@ -182,7 +174,7 @@ function EventDetailTabsInner({ event, matches }: Props) {
                 {st.text}
               </span>
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-text-primary drop-shadow-[0_0_24px_rgba(139,92,246,0.45)] md:text-4xl">
+            <h1 className="text-2xl font-bold tracking-tight text-mist-white text-gold-glow md:text-4xl">
               {event.name}
             </h1>
           </div>
@@ -217,82 +209,66 @@ function EventDetailTabsInner({ event, matches }: Props) {
 
       {mainTab === "overview" && (
         <div className="space-y-8">
-          <section className="rounded-xl border border-border-dark bg-bg-card p-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04),0_0_40px_-12px_rgba(6,182,212,0.12)]">
-            <h2 className="mb-4 text-lg font-semibold tracking-tight text-text-primary">Tổng quan giải đấu</h2>
-            <blockquote className="border-l-4 border-accent-purple/70 pl-5 text-text-secondary shadow-[inset_8px_0_24px_-8px_rgba(139,92,246,0.15)]">
-              <p className="whitespace-pre-wrap font-serif text-base italic leading-relaxed text-text-secondary md:text-lg">
-                <span className="text-accent-cyan">&ldquo;</span>
+          <section className="rounded-3xl border border-gold-primary/10 bg-ink-surface p-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.03)]">
+            <h2 className="mb-4 font-heading text-lg font-semibold text-mist-white">Tổng quan giải đấu</h2>
+            <blockquote className="border-l-4 border-gold-primary/30 pl-5 text-mist-gray">
+              <p className="whitespace-pre-wrap font-heading text-base italic leading-relaxed text-mist-gray md:text-lg">
+                <span className="text-gold-primary">&ldquo;</span>
                 {event.description || "Chưa có mô tả cho giải đấu này."}
-                <span className="text-accent-cyan">&rdquo;</span>
+                <span className="text-gold-primary">&rdquo;</span>
               </p>
             </blockquote>
           </section>
 
           <section>
-            <h2 className="mb-4 text-lg font-semibold text-text-primary">Thông tin nhanh</h2>
-            <div className="grid gap-4 sm:grid-cols-3">
-              <div className="group rounded-xl border border-border-dark bg-bg-dark/80 p-4 shadow-[0_0_24px_-8px_rgba(59,130,246,0.25)] transition-colors hover:border-accent-blue/40 hover:bg-bg-card-hover">
-                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-accent-blue/15 text-xl text-accent-blue shadow-[0_0_16px_rgba(59,130,246,0.35)]">
-                  📍
-                </div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-text-muted">Địa điểm</p>
-                <p className="mt-1 text-sm font-medium text-text-primary">Trực tuyến / Chưa công bố</p>
-              </div>
-              <div className="group rounded-xl border border-border-dark bg-bg-dark/80 p-4 shadow-[0_0_24px_-8px_rgba(245,158,11,0.2)] transition-colors hover:border-accent-orange/40 hover:bg-bg-card-hover">
-                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-accent-orange/15 text-xl text-accent-orange shadow-[0_0_16px_rgba(245,158,11,0.3)]">
+            <h2 className="mb-4 font-heading text-lg font-semibold text-ink-primary">Thông tin nhanh</h2>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="group rounded-2xl border border-gold-primary/10 bg-parchment/50 p-5 transition-colors hover:border-gold-primary/25 hover:bg-white-card">
+                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-gold-primary/10 text-xl text-gold-primary">
                   🏆
                 </div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-text-muted">Phần thưởng</p>
-                <p className="mt-1 line-clamp-3 text-sm font-medium text-text-primary">
+                <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">Phần thưởng</p>
+                <p className="mt-1 line-clamp-3 text-sm font-medium text-ink-primary">
                   {event.prizes || "Chưa công bố"}
                 </p>
               </div>
-              <div className="group rounded-xl border border-border-dark bg-bg-dark/80 p-4 shadow-[0_0_24px_-8px_rgba(6,182,212,0.22)] transition-colors hover:border-accent-cyan/40 hover:bg-bg-card-hover">
-                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-accent-cyan/15 text-xl text-accent-cyan shadow-[0_0_16px_rgba(6,182,212,0.35)]">
+              <div className="group rounded-2xl border border-gold-primary/10 bg-parchment/50 p-5 transition-colors hover:border-gold-primary/25 hover:bg-white-card">
+                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-jade/10 text-xl text-jade">
                   👥
                 </div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-text-muted">Số đội</p>
-                <p className="mt-1 text-sm font-medium text-text-primary">{event.teams.length} đội</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">Số bang hội</p>
+                <p className="mt-1 text-sm font-medium text-ink-primary">{event.teams.length} bang</p>
               </div>
             </div>
           </section>
 
-          <section className="rounded-xl border border-border-dark bg-bg-card p-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)]">
-            <h2 className="mb-2 text-lg font-semibold text-text-primary">Các Đội Tham Dự</h2>
-            <p className="mb-6 text-sm text-text-muted">Theo khu vực & đại diện</p>
+          <section className="rounded-3xl border border-gold-primary/10 bg-white-card p-6">
+            <h2 className="mb-2 font-heading text-lg font-semibold text-ink-primary">Các Bang Hội Tham Dự</h2>
+            <p className="mb-6 text-sm text-ink-muted">Danh sách bang hội góp mặt tại giải đấu</p>
             {event.teams.length === 0 ? (
-              <p className="text-text-muted">Chưa có đội tham gia.</p>
+              <p className="text-ink-muted">Chưa có bang hội tham gia.</p>
             ) : (
-              <div className="space-y-8">
-                {regionGroups.map((group, gi) => (
-                  <div key={`rg-${gi}`}>
-                    <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-accent-purple drop-shadow-[0_0_12px_rgba(139,92,246,0.5)]">
-                      {group.region} {group.headline}
-                    </p>
-                    <div className="flex flex-wrap gap-4">
-                      {group.entries.map((entry, i) => (
-                        <div
-                          key={entry.team?._id ?? `slot-${gi}-${i}`}
-                          className="flex min-w-[100px] flex-col items-center rounded-xl border border-border-dark bg-bg-dark/90 p-4 text-center shadow-[0_0_20px_-6px_rgba(6,182,212,0.15)] transition-all hover:border-accent-cyan/45 hover:shadow-[0_0_28px_-4px_rgba(6,182,212,0.35)]"
-                        >
-                          <div className="relative mb-2 h-14 w-14 overflow-hidden rounded-full border border-accent-purple/30 bg-bg-card shadow-[0_0_16px_rgba(139,92,246,0.25)]">
-                            {entry.team?.image ? (
-                              <Image src={entry.team.image} alt="" fill className="object-cover" sizes="56px" />
-                            ) : (
-                              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-accent-blue/30 to-accent-purple/30 text-xs font-bold text-text-primary">
-                                {(entry.team?.name ?? "?").slice(0, 2).toUpperCase()}
-                              </div>
-                            )}
-                          </div>
-                          <span className="line-clamp-2 text-sm font-semibold text-text-primary">
-                            {entry.team?.name ?? "—"}
-                          </span>
-                          <span className="mt-0.5 text-[10px] font-medium uppercase tracking-wide text-accent-cyan">
-                            {teamTag(entry.team?.name)}
-                          </span>
+              <div className="flex flex-wrap gap-4">
+                {event.teams.map((entry) => (
+                  <div
+                    key={entry.team?._id ?? `team-${entry.team?.name}`}
+                    className="flex min-w-[120px] flex-col items-center rounded-2xl border border-gold-primary/8 bg-parchment/50 p-4 text-center transition-all hover:border-gold-primary/25 hover:bg-white-card hover:shadow-[0_4px_20px_-8px_rgba(184,147,78,0.12)]"
+                  >
+                    <div className="relative mb-3 h-14 w-14 overflow-hidden rounded-full border-2 border-gold-primary/15 bg-parchment">
+                      {entry.team?.image ? (
+                        <Image src={entry.team.image} alt="" fill className="object-cover" sizes="56px" />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center bg-gold-primary/5 font-display text-sm font-bold text-gold-primary">
+                          {(entry.team?.name ?? "?").slice(0, 2).toUpperCase()}
                         </div>
-                      ))}
+                      )}
                     </div>
+                    <span className="line-clamp-2 text-sm font-semibold text-ink-primary">
+                      {entry.team?.name ?? "—"}
+                    </span>
+                    <span className="mt-1 text-[10px] font-medium uppercase tracking-wide text-ink-muted">
+                      {entry.wins}W / {entry.losses}L
+                    </span>
                   </div>
                 ))}
               </div>

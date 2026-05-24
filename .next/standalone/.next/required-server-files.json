@@ -105,7 +105,7 @@
         "transform": "lodash/{{member}}"
       }
     },
-    "outputFileTracingRoot": "D:\\code",
+    "outputFileTracingRoot": "D:\\Project\\WWMVN-game-tournaments-",
     "experimental": {
       "useSkewCookie": false,
       "cacheLife": {
@@ -295,10 +295,10 @@
     "bundlePagesRouterDependencies": false,
     "configFileName": "next.config.ts",
     "turbopack": {
-      "root": "D:\\code"
+      "root": "D:\\Project\\WWMVN-game-tournaments-"
     }
   },
-  "appDir": "D:\\code",
+  "appDir": "D:\\Project\\WWMVN-game-tournaments-",
   "relativeAppDir": "",
   "files": [
     ".next\\routes-manifest.json",

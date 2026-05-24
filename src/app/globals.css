@@ -1,37 +1,297 @@
 @import "tailwindcss";
 
-@theme {
-  --color-bg-dark: #0a0a0f;
-  --color-bg-card: #12121a;
-  --color-bg-card-hover: #1a1a2e;
-  --color-border-dark: #1e1e2e;
-  --color-accent-blue: #3b82f6;
-  --color-accent-purple: #8b5cf6;
-  --color-accent-cyan: #06b6d4;
-  --color-accent-green: #10b981;
-  --color-accent-orange: #f59e0b;
-  --color-accent-red: #ef4444;
-  --color-text-primary: #e2e8f0;
-  --color-text-secondary: #94a3b8;
-  --color-text-muted: #64748b;
+/* ═══════════════════════════════════════════════════════════════════
+   Wuxia Light Design System — Jianghu Parchment
+   Clean, readable light UI with martial-arts fantasy accents
+   ═══════════════════════════════════════════════════════════════════ */
 
-  --font-heading: "Inter", "Segoe UI", sans-serif;
-  --font-body: "Inter", "Segoe UI", sans-serif;
+@theme {
+  /* ── Backgrounds (Warm Parchment) ── */
+  --color-bg-primary: #faf8f5;
+  --color-bg-surface: #ffffff;
+  --color-bg-elevated: #f3f0ea;
+  --color-bg-muted: #ede9e2;
+
+  /* ── Borders ── */
+  --color-border-light: #e8e2d4;
+  --color-border-medium: #d9d0bc;
+  --color-border-accent: #c4a962;
+
+  /* ── Text (High Contrast) ── */
+  --color-text-primary: #1a1713;
+  --color-text-secondary: #5c5650;
+  --color-text-muted: #8a8478;
+
+  /* ── Gold (Accent) ── */
+  --color-gold-50: #fdfaf5;
+  --color-gold-100: #faf3e4;
+  --color-gold-200: #f0dfb8;
+  --color-gold-300: #d4b96c;
+  --color-gold-400: #c4a046;
+  --color-gold-500: #b8934e;
+  --color-gold-600: #9e7b3a;
+  --color-gold-700: #8b6914;
+  --color-gold-800: #6b5010;
+  --color-gold-900: #4a370b;
+  --color-gold-primary: #b8934e;
+  --color-gold-light: #d4b96c;
+  --color-gold-dark: #8b6914;
+  --color-gold-pale: #c4a046;
+
+  /* ── Vermillion (Seal Red) ── */
+  --color-vermilion: #b5382a;
+  --color-vermilion-light: #d4453b;
+  --color-vermilion-dark: #7a1f1a;
+
+  /* ── Jade ── */
+  --color-jade: #2d6a4f;
+  --color-jade-light: #40916c;
+  --color-jade-pale: #52b788;
+
+  /* ── Qi Energy ── */
+  --color-qi-gold: #c4963a;
+  --color-qi-jade: #3d8b5e;
+  --color-qi-azure: #4a90b8;
+
+  /* ── Typography ── */
+  --font-display: "Playfair Display", "Times New Roman", serif;
+  --font-heading: "Cormorant Garamond", "Georgia", serif;
+  --font-body: "DM Sans", "Segoe UI", sans-serif;
+  --font-brush: "Ma Shan Zheng", cursive;
+
+  /* ── Custom Easing ── */
+  --ease-ink: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-brush: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-qi: cubic-bezier(0.45, 0, 0.55, 1);
+
+  /* ── Animations ── */
+  --animate-fade-up: fade-up 0.8s var(--ease-brush) both;
+  --animate-fade-in: fade-in 0.6s var(--ease-ink) both;
+  --animate-qi-pulse: qi-pulse 3s var(--ease-qi) infinite;
+  --animate-mist-drift: mist-drift 8s linear infinite;
+  --animate-float-ember: float-ember 6s var(--ease-qi) infinite;
+
+  /* ── Legacy Aliases (backward-compatible mappings) ── */
+  /* Backgrounds: old → new */
+  --color-parchment: var(--color-bg-primary);
+  --color-parchment-light: var(--color-bg-elevated);
+  --color-white-card: var(--color-bg-surface);
+  --color-white-hover: var(--color-bg-muted);
+  --color-elevated: var(--color-bg-elevated);
+
+  /* Borders: old → new */
+  --color-border-silk: var(--color-border-light);
+  --color-border-dark: var(--color-border-light);
+  --color-border-gold: var(--color-border-accent);
+
+  /* Text: old → new */
+  --color-ink-primary: var(--color-text-primary);
+  --color-ink-secondary: var(--color-text-secondary);
+  --color-ink-muted: var(--color-text-muted);
+
+  /* Dark-themed aliases (these were inverted in old system) */
+  --color-ink-black: var(--color-bg-primary);
+  --color-ink-dark: var(--color-bg-muted);
+  --color-ink-surface: var(--color-bg-surface);
+  --color-ink-elevated: var(--color-bg-elevated);
+  --color-mist-white: var(--color-text-primary);
+  --color-mist-gray: var(--color-text-secondary);
+  --color-stone-gray: var(--color-text-muted);
+
+  /* Accent aliases (old → new) */
+  --color-accent-blue: var(--color-qi-azure);
+  --color-accent-purple: var(--color-gold-primary);
+  --color-accent-cyan: var(--color-jade-light);
+  --color-accent-green: var(--color-jade);
+  --color-accent-orange: var(--color-gold-light);
+  --color-accent-red: var(--color-vermilion);
+
+  /* Text aliases (old → new) */
+  --color-text-primary-old: var(--color-text-primary);
+  --color-text-secondary-old: var(--color-text-secondary);
+  --color-text-muted-old: var(--color-text-muted);
+
+  /* Background dark aliases (old → new) */
+  --color-bg-dark: var(--color-bg-primary);
+  --color-bg-card: var(--color-bg-surface);
+  --color-bg-card-hover: var(--color-bg-muted);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Base
+   ═══════════════════════════════════════════════════════════════════ */
+
+html {
+  color-scheme: light;
 }
 
 body {
-  background-color: var(--color-bg-dark);
+  background-color: var(--color-bg-primary);
   color: var(--color-text-primary);
   font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
+/* ── Skip to content ── */
+.skip-to-content {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  padding: 0.75rem 1.5rem;
+  background: var(--color-gold-primary);
+  color: white;
+  font-weight: 700;
+  font-size: 0.875rem;
+  border-radius: 0 0 0.5rem 0;
+  transform: translateY(-100%);
+  transition: transform 200ms;
+}
+.skip-to-content:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--color-gold-light);
+  outline-offset: 2px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Scrollbar — Silk
+   ═══════════════════════════════════════════════════════════════════ */
+
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--color-bg-dark);
+  background: var(--color-bg-primary);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-border-dark);
+  background: var(--color-border-light);
   border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Silk Texture Overlay (subtle fabric grain)
+   ═══════════════════════════════════════════════════════════════════ */
+
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Keyframes
+   ═══════════════════════════════════════════════════════════════════ */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes qi-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes mist-drift {
+  0% { transform: translateX(-5%) translateY(0); }
+  50% { transform: translateX(5%) translateY(-2%); }
+  100% { transform: translateX(-5%) translateY(0); }
+}
+
+@keyframes float-ember {
+  0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+  20% { opacity: 0.6; }
+  80% { opacity: 0.15; }
+  100% { transform: translateY(-100px) translateX(30px) scale(0.3); opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Reduced Motion
+   ═══════════════════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Focus Visible — Gold ring
+   ═══════════════════════════════════════════════════════════════════ */
+
+*:focus-visible {
+  outline: 2px solid var(--color-gold-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Scroll-Reveal Utility (no blur)
+   ═══════════════════════════════════════════════════════════════════ */
+
+.reveal-initial {
+  opacity: 0;
+  transform: translateY(1.5rem);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s var(--ease-brush),
+              transform 0.8s var(--ease-brush);
+}
+
+/* ── Brush stroke divider ── */
+.brush-divider {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-gold-primary) 20%,
+    var(--color-gold-primary) 80%,
+    transparent
+  );
+  opacity: 0.4;
+}
+
+/* ── Gold text glow ── */
+.text-gold-glow {
+  text-shadow:
+    0 0 40px rgba(184, 147, 78, 0.2),
+    0 0 80px rgba(184, 147, 78, 0.1),
+    0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+/* ── Surface card ── */
+.surface-card {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-light);
+}
+
+/* ── Elevated card ── */
+.elevated-card {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-light);
 }

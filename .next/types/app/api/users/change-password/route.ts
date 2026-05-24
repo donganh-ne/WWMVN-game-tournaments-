@@ -1,4 +1,4 @@
-// File: D:\code\src\app\api\users\change-password\route.ts
+// File: D:\Project\WWMVN-game-tournaments-\src\app\api\users\change-password\route.ts
 import * as entry from '../../../../../../src/app/api/users/change-password/route.js'
 import type { NextRequest } from 'next/server.js'
 

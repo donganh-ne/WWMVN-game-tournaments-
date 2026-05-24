@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem *)",
+      "Bash(docker --version)",
+      "Bash(docker compose *)",
+      "Bash(npx skills *)",
+      "WebFetch(domain:skills.sh)",
+      "WebSearch",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(npm install *)",
+      "WebFetch(domain:www.wherewindsmeet.com)",
+      "WebFetch(domain:unsplash.com)",
+      "Bash(Select-Object Name, PSIsContainer)",
+      "Bash(Format-Table -AutoSize)"
+    ]
+  }
+}

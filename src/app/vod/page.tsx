@@ -106,19 +106,29 @@ export default async function VodPage() {
   const vods = raw as unknown as VodLean[];
 
   return (
-    <div className="min-h-screen bg-bg-dark">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-bg-primary pt-20">
+      {/* Wuxia background — pagoda temple (ancient archive) */}
+      <div className="pointer-events-none fixed inset-0 z-0 opacity-[0.20]" aria-hidden>
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: "url(https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80)" }}
+        />
+      </div>
+      <div
+        className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-bg-primary/92 via-bg-primary/70 to-bg-primary/95"
+        aria-hidden
+      />
+      <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="mb-1 text-sm font-semibold uppercase tracking-[0.2em] text-accent-cyan">
-              Archive
+            <p className="mb-1 inline-flex rounded-full border border-gold-primary/15 bg-gold-primary/5 px-3 py-1 font-display text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-primary">
+              Thủy Kính Hồi Tưởng
             </p>
-            <h1 className="text-3xl font-black tracking-tight text-text-primary sm:text-4xl">
-              VOD - NEON OBSERVATORY
+            <h1 className="mt-3 font-display text-3xl font-bold text-mist-white sm:text-4xl">
+              Kho Lưu Trữ VOD
             </h1>
-            <p className="mt-2 max-w-2xl text-text-secondary">
-              Replays and highlights from the GVG tournament. Watch full matches and clutch moments on
-              YouTube.
+            <p className="mt-2 max-w-2xl font-heading text-lg text-mist-gray">
+              Xem lại những trận đấu đỉnh cao và khoảnh khắc quyết định của các kỳ GVG.
             </p>
           </div>
           <div className="flex shrink-0 items-center gap-3">
@@ -127,8 +137,8 @@ export default async function VodPage() {
         </div>
 
         {vods.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-border-dark bg-bg-card/50 px-6 py-16 text-center">
-            <p className="text-text-secondary">No VODs yet. Check back soon.</p>
+          <div className="rounded-3xl border border-dashed border-gold-primary/10 bg-ink-surface/50 px-6 py-16 text-center">
+            <p className="font-heading text-lg text-stone-gray">Chưa có VOD nào. Hãy quay lại sau.</p>
           </div>
         ) : (
           <ul className="flex flex-col gap-6">
@@ -144,7 +154,7 @@ export default async function VodPage() {
               return (
                 <li
                   key={vod._id.toString()}
-                  className="group overflow-hidden rounded-xl border border-border-dark bg-bg-card shadow-[0_0_40px_-12px_rgba(56,189,248,0.15)] transition hover:border-accent-blue/35 hover:bg-bg-card-hover hover:shadow-[0_0_48px_-8px_rgba(56,189,248,0.22)]"
+                  className="group overflow-hidden rounded-3xl border border-gold-primary/10 bg-ink-surface shadow-[0_0_40px_-15px_rgba(0,0,0,0.4)] transition hover:border-gold-primary/25 hover:shadow-[0_0_60px_-15px_rgba(184,147,78,0.1)]"
                 >
                   <div className="flex flex-col gap-0 md:flex-row">
                     <a
@@ -170,11 +180,11 @@ export default async function VodPage() {
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-bg-dark/50 via-transparent to-transparent" />
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg-dark/80 via-transparent to-bg-dark/20" />
 
-                      <span className="absolute left-3 top-3 rounded-md border border-white/10 bg-bg-dark/85 px-2 py-0.5 font-mono text-xs font-semibold tabular-nums text-text-primary shadow-lg backdrop-blur-sm">
+                      <span className="absolute left-3 top-3 rounded-md border border-white/10 bg-black/70 px-2 py-0.5 font-mono text-xs font-semibold tabular-nums text-white shadow-lg">
                         {duration}
                       </span>
 
-                      <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white/30 bg-bg-dark/55 text-white shadow-[0_0_24px_rgba(56,189,248,0.45)] backdrop-blur-sm transition group-hover:scale-110 group-hover:border-accent-cyan/60 group-hover:text-accent-cyan group-hover:shadow-[0_0_32px_rgba(34,211,238,0.5)]">
+                      <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-gold-primary/30 bg-black/50 text-gold-primary shadow-[0_0_24px_rgba(184,147,78,0.2)] transition group-hover:scale-110 group-hover:border-gold-primary/50 group-hover:text-gold-light group-hover:shadow-[0_0_32px_rgba(184,147,78,0.3)]">
                         <svg className="ml-1 h-9 w-9" fill="currentColor" viewBox="0 0 24 24" aria-hidden>
                           <path d="M8 5v14l11-7z" />
                         </svg>
@@ -188,7 +198,7 @@ export default async function VodPage() {
                         >
                           {category.label}
                         </span>
-                        <h2 className="text-xl font-bold leading-snug text-text-primary sm:text-2xl">
+                        <h2 className="font-heading text-xl font-semibold leading-snug text-mist-white sm:text-2xl">
                           {vod.title}
                         </h2>
                         <p className="text-sm leading-relaxed text-text-secondary sm:text-base">
@@ -209,7 +219,7 @@ export default async function VodPage() {
                           href={vod.youtubeUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-accent-red to-accent-orange px-5 py-2.5 text-sm font-bold uppercase tracking-[0.15em] text-white shadow-[0_0_20px_-4px_rgba(248,113,113,0.5)] transition hover:brightness-110"
+                          className="inline-flex items-center gap-2 rounded-full bg-gold-primary px-5 py-2.5 text-sm font-bold uppercase tracking-[0.1em] text-ink-black shadow-[0_0_24px_-6px_rgba(184,147,78,0.3)] transition hover:bg-gold-light hover:shadow-[0_0_32px_-4px_rgba(184,147,78,0.45)] active:scale-[0.98]"
                         >
                           WATCH NOW
                           <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden>
